@@ -118,11 +118,6 @@ export function CategoryListingClient({ bikes, categoryLabel }: Props) {
                         </span>
                       )}
                     </div>
-                    {bike.finance && (
-                      <span className="text-[10px] text-lime-600 font-mono font-bold block">
-                        From {bike.finance}
-                      </span>
-                    )}
                   </div>
 
                   <div className="flex items-center gap-1.5">

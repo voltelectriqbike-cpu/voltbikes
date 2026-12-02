@@ -707,11 +707,6 @@ export function ShopCatalogClient({ initialBikes }: Props) {
                             </span>
                           )}
                         </div>
-                        {bike.finance && (
-                          <span className="text-[10px] text-slate-600 font-mono block">
-                            Finance from <strong className="text-slate-700">{bike.finance}</strong>
-                          </span>
-                        )}
                       </div>
 
                       <span className="text-[10px] text-emerald-600 font-mono font-bold flex items-center gap-1">

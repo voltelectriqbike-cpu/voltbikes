@@ -75,11 +75,11 @@ const PAYMENT_OPTIONS = [
     icon: 'bank',
   },
   {
-    id: 'cod',
-    name: 'Pay on Handover / Collection',
-    badge: 'On Delivery',
-    description: 'Card or cash payment upon crate delivery inspection',
-    icon: 'cash',
+    id: 'usdt',
+    name: 'USDT (Tether / Crypto)',
+    badge: 'TRC20 / ERC20',
+    description: 'Stablecoin crypto payment • Wallet address provided on checkout',
+    icon: 'crypto',
   },
 ];
 

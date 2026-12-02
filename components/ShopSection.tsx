@@ -227,11 +227,6 @@ export function ShopSection() {
                         </span>
                       )}
                     </div>
-                    {bike.finance && (
-                      <span className="text-[11px] font-mono font-bold text-lime-700 bg-lime-50 px-2 py-0.5 rounded border border-lime-200">
-                        {bike.finance}
-                      </span>
-                    )}
                   </div>
 
                   <div className="grid grid-cols-2 gap-2">

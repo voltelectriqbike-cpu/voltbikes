@@ -53,13 +53,13 @@ export const PAYMENT_METHODS = [
     iconType: 'bacs'
   },
   {
-    id: 'cod',
-    name: 'Pay on Delivery / Handover',
-    badge: 'Inspection First',
-    description: 'Card terminal or cash payment upon delivery crate inspection.',
-    subtext: 'Pay our white-glove driver after inspecting your e-bike.',
+    id: 'usdt',
+    name: 'USDT (Tether / Crypto)',
+    badge: 'TRC20 / ERC20',
+    description: 'Secure stablecoin cryptocurrency transfer.',
+    subtext: 'Send USDT to our secure multi-sig wallet upon order confirmation.',
     brandColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
-    iconType: 'cod'
+    iconType: 'usdt'
   }
 ];
 
@@ -722,9 +722,7 @@ export function CustomizerOrder() {
                     £{calculatedGrandTotal.toLocaleString()}
                   </span>
                 </div>
-                <p className="text-[10px] text-slate-400 text-right">
-                  Or 36 monthly payments of <strong className="text-white">~£{Math.round(calculatedGrandTotal / 36)}/mo</strong> with finance
-                </p>
+
               </div>
 
               {/* Promo Code Form */}

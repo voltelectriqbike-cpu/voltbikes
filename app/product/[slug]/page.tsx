@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   const title = `${bike.brand} ${bike.name} — Electric Dirt Bike (${bike.topSpeed}, ${bike.range})`;
-  const description = `${bike.description || bike.tagline} Order online with fast UK/US delivery, 2-year warranty, and 0% finance options.`;
+  const description = `${bike.description || bike.tagline} Order online with fast UK/US delivery and 2-year manufacturer warranty.`;
   const canonicalUrl = `/product/${bike.id}`;
 
   return {

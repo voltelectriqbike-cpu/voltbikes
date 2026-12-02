@@ -108,7 +108,7 @@ export function OrderSuccessModal() {
                 {paymentMethodName.toLowerCase().includes('apple') && <Apple className="w-3.5 h-3.5 fill-current" />}
                 {paymentMethodName.toLowerCase().includes('card') && <CreditCard className="w-3.5 h-3.5 text-lime-400" />}
                 {paymentMethodName.toLowerCase().includes('bank') && <span className="text-[10px] font-black text-cyan-400">BACS</span>}
-                {paymentMethodName.toLowerCase().includes('handover') && <span className="text-xs font-black text-amber-400">COD</span>}
+                {paymentMethodName.toLowerCase().includes('usdt') && <span className="text-xs font-black text-emerald-400">USDT</span>}
                 {paymentMethodName}
               </span>
               <span className="text-emerald-700 font-bold text-[11px] flex items-center gap-1">
@@ -120,7 +120,7 @@ export function OrderSuccessModal() {
               {paymentMethodName.toLowerCase().includes('apple') && 'Authorized seamlessly via biometric payment on device.'}
               {paymentMethodName.toLowerCase().includes('card') && 'Payment securely processed via SSL 256-bit encrypted gateway.'}
               {paymentMethodName.toLowerCase().includes('bank') && 'BACS transfer reference generated. Check email for bank wiring details.'}
-              {paymentMethodName.toLowerCase().includes('handover') && 'Payable via card terminal or cash upon delivery inspection.'}
+              {paymentMethodName.toLowerCase().includes('usdt') && 'Send USDT (TRC20/ERC20) to our secure multi-sig wallet.'}
             </p>
           </div>
         </div>
@@ -143,6 +143,26 @@ export function OrderSuccessModal() {
               </div>
               <div>
                 <span className="text-cyan-700 text-[10px] block">Payment Reference</span>
+                <strong className="text-slate-950">{orderSuccessData.orderId}</strong>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* USDT Crypto Transfer Instructions if selected */}
+        {paymentMethodName.toLowerCase().includes('usdt') && (
+          <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 mb-6 text-xs text-emerald-950 space-y-2">
+            <div className="flex items-center justify-between">
+              <strong className="font-bold text-emerald-900">USDT Stablecoin Transfer Instructions</strong>
+              <span className="text-[10px] font-mono bg-emerald-200/70 text-emerald-900 px-2 py-0.5 rounded font-bold">TRC20 / ERC20</span>
+            </div>
+            <div className="space-y-1 font-mono text-[11px]">
+              <div>
+                <span className="text-emerald-700 text-[10px] block">Official Vault Wallet Address</span>
+                <strong className="text-slate-950 break-all bg-emerald-100/60 p-1.5 rounded block">0x71C8a4Bf92E3c10a8281F264319808b41C90e2D1</strong>
+              </div>
+              <div className="pt-1">
+                <span className="text-emerald-700 text-[10px] block">Order Ref Memo / Tag</span>
                 <strong className="text-slate-950">{orderSuccessData.orderId}</strong>
               </div>
             </div>

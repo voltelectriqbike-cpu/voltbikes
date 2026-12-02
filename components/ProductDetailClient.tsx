@@ -173,11 +173,6 @@ export function ProductDetailClient({ bike, relatedBikes }: Props) {
                   </span>
                 )}
               </div>
-              {bike.finance && (
-                <div className="mt-1 text-xs text-lime-600 font-mono font-bold">
-                  Financing available from {bike.finance} (0% APR for 12 months)
-                </div>
-              )}
             </div>
 
             {/* Factory Color Finishes */}

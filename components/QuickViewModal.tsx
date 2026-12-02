@@ -132,11 +132,6 @@ export function QuickViewModal() {
                     £{quickViewBike.originalPrice.toLocaleString()}
                   </span>
                 )}
-                {quickViewBike.finance && (
-                  <span className="text-xs bg-lime-100 text-lime-900 px-2 py-0.5 rounded-md font-mono font-semibold">
-                    {quickViewBike.finance}
-                  </span>
-                )}
               </div>
 
               <p className="mt-3 text-xs sm:text-sm text-slate-600 leading-relaxed line-clamp-3">
