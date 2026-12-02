@@ -1,0 +1,6 @@
+{
+  "name": "Volt Bikes - Premium Electric Dirt Bikes & E-Mobility",
+  "description": "High-performance electric dirt bikes from Sur-Ron, Talaria, Stark Varg, and KTM with real-time specs, live customizer, and 4 premier featured models.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

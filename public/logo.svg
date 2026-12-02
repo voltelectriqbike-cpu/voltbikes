@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" fill="none">
+  <defs>
+    <linearGradient id="logoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#020617" />
+    </linearGradient>
+    <linearGradient id="logoLime" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a3e635" />
+      <stop offset="100%" stop-color="#65a30d" />
+    </linearGradient>
+    <linearGradient id="logoCyan" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#0284c7" />
+    </linearGradient>
+  </defs>
+
+  <!-- Logo Mark Icon Container -->
+  <g transform="translate(10, 10)">
+    <rect width="140" height="140" rx="36" fill="url(#logoBg)" stroke="#a3e635" stroke-width="3" stroke-opacity="0.4" />
+    <circle cx="70" cy="70" r="48" stroke="#334155" stroke-width="5" fill="#090d16" />
+    <circle cx="70" cy="70" r="40" stroke="url(#logoLime)" stroke-width="2.5" stroke-dasharray="6 4" opacity="0.8" />
+    <!-- Dynamic Lightning Bolt -->
+    <path d="M78 28L42 76H66L58 112L98 64H74L78 28Z" fill="url(#logoLime)" />
+  </g>
+
+  <!-- Typography: VOLT BIKES -->
+  <g transform="translate(175, 78)">
+    <text font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="56" fill="#0f172a" letter-spacing="-1">
+      VOLT
+    </text>
+    <text x="175" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="56" fill="#65a30d" letter-spacing="1">
+      BIKES
+    </text>
+  </g>
+
+  <!-- Tagline: ELECTRIC DIRT BIKES -->
+  <g transform="translate(176, 120)">
+    <rect width="360" height="24" rx="6" fill="#f1f5f9" stroke="#e2e8f0" />
+    <circle cx="12" cy="12" r="4" fill="#84cc16" />
+    <text x="24" y="16" font-family="system-ui, -apple-system, monospace" font-weight="800" font-size="12" fill="#0f172a" letter-spacing="3">
+      ELECTRIC DIRT BIKES • OFF-ROAD MX
+    </text>
+  </g>
+</svg>
