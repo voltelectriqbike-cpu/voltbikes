@@ -60,9 +60,9 @@ export function LegalModal() {
                   When connected to the VoltOS app, ride telemetry (speed, cadence, battery temperature, distance) is stored with end-to-end encryption. Satellite GPS anti-theft location pins are only broadcasted when the owner explicitly toggles &quot;Stolen Bike Recovery Mode&quot; or requests emergency roadside assistance.
                 </p>
 
-                <h4 className="font-bold text-slate-950 text-base">3. Payment Security &amp; Encryption</h4>
+                <h4 className="font-bold text-slate-950 text-base">3. Payment Details &amp; Security</h4>
                 <p>
-                  All checkout transactions are processed through Level 1 PCI-DSS certified gateways (Stripe, Apple Pay, Google Pay). Credit card numbers are never stored on our local web servers.
+                  No payment credentials, card numbers, or wallet keys are collected on this storefront. Payment details and secure completion instructions for your chosen method are provided directly after each order is placed.
                 </p>
               </div>
             </div>

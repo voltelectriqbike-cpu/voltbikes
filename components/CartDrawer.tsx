@@ -56,29 +56,29 @@ const PAYMENT_OPTIONS = [
   {
     id: 'card',
     name: 'Debit / Credit Card',
-    badge: 'Instant',
-    description: 'Visa, Mastercard, Maestro, American Express',
+    badge: 'Post-Order Link',
+    description: 'Visa, Mastercard, Maestro, American Express • Details provided after order',
     icon: 'card',
   },
   {
     id: 'apple-pay',
     name: 'Apple Pay / Google Pay',
-    badge: '1-Touch',
-    description: 'Quick biometric authorization on your device',
+    badge: 'Post-Order Link',
+    description: 'Payment link & authorization details provided after order',
     icon: 'wallet',
   },
   {
     id: 'bacs',
     name: 'Direct Bank Transfer (BACS)',
     badge: 'UK BACS',
-    description: 'Zero transaction fees • Invoice details emailed instantly',
+    description: 'Zero transaction fees • Bank details provided after order',
     icon: 'bank',
   },
   {
     id: 'usdt',
     name: 'USDT (Tether / Crypto)',
     badge: 'TRC20 / ERC20',
-    description: 'Stablecoin crypto payment • Wallet address provided on checkout',
+    description: 'Stablecoin crypto payment • Wallet details provided after order',
     icon: 'crypto',
   },
 ];
@@ -130,11 +130,6 @@ export function CartDrawer() {
   const [postcode, setPostcode] = useState<string>('');
   const [selectedDeliveryId, setSelectedDeliveryId] = useState<string>('standard');
   const [selectedPaymentId, setSelectedPaymentId] = useState<string>('card');
-
-  // Mock Card Inputs
-  const [cardNumber, setCardNumber] = useState<string>('');
-  const [cardExpiry, setCardExpiry] = useState<string>('');
-  const [cardCvc, setCardCvc] = useState<string>('');
 
   // Promo Input in Cart
   const [promoInput, setPromoInput] = useState<string>('');
@@ -778,49 +773,13 @@ export function CartDrawer() {
                   })}
                 </div>
 
-                {/* Card Fields Preview if Card Selected */}
-                {selectedPaymentId === 'card' && (
-                  <div className="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2 mt-2">
-                    <div className="flex items-center justify-between text-[11px] text-slate-600 font-semibold">
-                      <span>Card Details</span>
-                      <span className="text-[10px] font-mono text-slate-400">ENCRYPTED</span>
-                    </div>
-                    <input
-                      type="text"
-                      placeholder="Card Number (e.g. 4532 •••• •••• 8890)"
-                      value={cardNumber}
-                      onChange={(e) => setCardNumber(e.target.value)}
-                      className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-slate-900 font-mono"
-                    />
-                    <div className="grid grid-cols-2 gap-2">
-                      <input
-                        type="text"
-                        placeholder="MM / YY"
-                        value={cardExpiry}
-                        onChange={(e) => setCardExpiry(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-slate-900 font-mono"
-                      />
-                      <input
-                        type="password"
-                        maxLength={4}
-                        placeholder="CVC"
-                        value={cardCvc}
-                        onChange={(e) => setCardCvc(e.target.value)}
-                        className="w-full px-3 py-2 rounded-lg border border-slate-300 text-xs text-slate-900 bg-white focus:outline-none focus:border-slate-900 font-mono"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* BACS notice */}
-                {selectedPaymentId === 'bacs' && (
-                  <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 space-y-1">
-                    <p className="font-bold">Direct UK Bank Transfer</p>
-                    <p className="text-[11px] text-emerald-800">
-                      Sort Code, Account Number, and Order Reference will be provided on your order confirmation screen &amp; sent directly to your email.
-                    </p>
-                  </div>
-                )}
+                {/* Post-order payment details notice */}
+                <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 space-y-1 mt-2">
+                  <p className="font-bold">Payment Details Provided After Order</p>
+                  <p className="text-[11px] text-emerald-800">
+                    No payment details are required right now. Once you place your order, payment details and instructions for <strong>{chosenPayment.name}</strong> will be provided to you directly.
+                  </p>
+                </div>
               </div>
             </div>
 

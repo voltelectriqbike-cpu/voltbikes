@@ -111,63 +111,27 @@ export function OrderSuccessModal() {
                 {paymentMethodName.toLowerCase().includes('usdt') && <span className="text-xs font-black text-emerald-400">USDT</span>}
                 {paymentMethodName}
               </span>
-              <span className="text-emerald-700 font-bold text-[11px] flex items-center gap-1">
+              <span className="text-amber-700 font-bold text-[11px] flex items-center gap-1">
                 <ShieldCheck className="w-3.5 h-3.5" />
-                Confirmed
+                Awaiting Payment
               </span>
             </div>
             <p className="text-slate-500 text-[11px]">
-              {paymentMethodName.toLowerCase().includes('apple') && 'Authorized seamlessly via biometric payment on device.'}
-              {paymentMethodName.toLowerCase().includes('card') && 'Payment securely processed via SSL 256-bit encrypted gateway.'}
-              {paymentMethodName.toLowerCase().includes('bank') && 'BACS transfer reference generated. Check email for bank wiring details.'}
-              {paymentMethodName.toLowerCase().includes('usdt') && 'Send USDT (TRC20/ERC20) to our secure multi-sig wallet.'}
+              Payment details for {paymentMethodName} will be provided after your order.
             </p>
           </div>
         </div>
 
-        {/* BACS Wire Instructions if selected */}
-        {paymentMethodName.toLowerCase().includes('bank') && (
-          <div className="bg-cyan-50/80 border border-cyan-200 rounded-2xl p-4 mb-6 text-xs text-cyan-950 space-y-2">
-            <div className="flex items-center justify-between">
-              <strong className="font-bold text-cyan-900">BACS Direct Bank Transfer Instructions</strong>
-              <span className="text-[10px] font-mono bg-cyan-200/70 text-cyan-900 px-2 py-0.5 rounded font-bold">Sort: 20-00-00</span>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 font-mono text-[11px]">
-              <div>
-                <span className="text-cyan-700 text-[10px] block">Account Name</span>
-                <strong>Electric Volt Bikes UK Ltd</strong>
-              </div>
-              <div>
-                <span className="text-cyan-700 text-[10px] block">Account Number</span>
-                <strong>83920144</strong>
-              </div>
-              <div>
-                <span className="text-cyan-700 text-[10px] block">Payment Reference</span>
-                <strong className="text-slate-950">{orderSuccessData.orderId}</strong>
-              </div>
-            </div>
+        {/* Post-Order Payment Details Notice */}
+        <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 mb-6 text-xs text-emerald-950 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <strong className="font-bold text-emerald-900">Payment Instructions Coming Next</strong>
+            <span className="text-[10px] font-mono bg-emerald-200/70 text-emerald-900 px-2 py-0.5 rounded font-bold">Ref: {orderSuccessData.orderId}</span>
           </div>
-        )}
-
-        {/* USDT Crypto Transfer Instructions if selected */}
-        {paymentMethodName.toLowerCase().includes('usdt') && (
-          <div className="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-4 mb-6 text-xs text-emerald-950 space-y-2">
-            <div className="flex items-center justify-between">
-              <strong className="font-bold text-emerald-900">USDT Stablecoin Transfer Instructions</strong>
-              <span className="text-[10px] font-mono bg-emerald-200/70 text-emerald-900 px-2 py-0.5 rounded font-bold">TRC20 / ERC20</span>
-            </div>
-            <div className="space-y-1 font-mono text-[11px]">
-              <div>
-                <span className="text-emerald-700 text-[10px] block">Official Vault Wallet Address</span>
-                <strong className="text-slate-950 break-all bg-emerald-100/60 p-1.5 rounded block">0x71C8a4Bf92E3c10a8281F264319808b41C90e2D1</strong>
-              </div>
-              <div className="pt-1">
-                <span className="text-emerald-700 text-[10px] block">Order Ref Memo / Tag</span>
-                <strong className="text-slate-950">{orderSuccessData.orderId}</strong>
-              </div>
-            </div>
-          </div>
-        )}
+          <p className="text-[11px] text-emerald-900 leading-relaxed">
+            Your order has been reserved. Our dispatch team will send your dedicated <strong>{paymentMethodName}</strong> payment details and completion instructions to <strong>{orderSuccessData.customerEmail}</strong> shortly.
+          </p>
+        </div>
 
         {/* Line Items */}
         <div className="space-y-3 mb-6">
@@ -237,7 +201,7 @@ export function OrderSuccessModal() {
             <span className="font-mono font-bold text-slate-950">£{orderSuccessData.tax.toLocaleString()}</span>
           </div>
           <div className="flex justify-between pt-2 border-t border-slate-200 text-sm font-bold text-slate-950">
-            <span>Total Paid ({paymentMethodName})</span>
+            <span>Total Due ({paymentMethodName})</span>
             <span className="text-xl font-black text-slate-950 font-mono">
               £{orderSuccessData.total.toLocaleString()}
             </span>

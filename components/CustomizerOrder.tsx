@@ -28,18 +28,18 @@ export const PAYMENT_METHODS = [
   {
     id: 'card',
     name: 'Debit / Credit Card',
-    badge: 'Instant & Secure',
+    badge: 'Post-Order Link',
     description: 'Visa, Mastercard, Maestro, and American Express.',
-    subtext: 'Processed securely via SSL 256-bit encrypted checkout.',
+    subtext: 'Secure payment link and details provided after your order is placed.',
     brandColor: 'bg-lime-400/20 text-lime-400 border-lime-400/30',
     iconType: 'card'
   },
   {
     id: 'apple-pay',
     name: 'Apple Pay / Google Pay',
-    badge: '1-Touch Express',
-    description: 'Instant contactless authorization with Face ID or Touch ID.',
-    subtext: 'No card details entered on site — authorized on your device.',
+    badge: 'Post-Order Link',
+    description: 'Contactless authorization with Face ID or Touch ID.',
+    subtext: 'Payment link and details provided after your order is placed.',
     brandColor: 'bg-black text-white border-slate-700',
     iconType: 'apple'
   },
@@ -47,8 +47,8 @@ export const PAYMENT_METHODS = [
     id: 'bacs',
     name: 'Bank Transfer (BACS)',
     badge: 'UK Direct',
-    description: 'Direct fee-free bank wire transfer to UK clearing account.',
-    subtext: 'Sort code and payment reference generated immediately upon order.',
+    description: 'Direct fee-free bank wire transfer.',
+    subtext: 'Bank account details and payment reference provided after your order is placed.',
     brandColor: 'bg-cyan-500/20 text-cyan-400 border-cyan-500/30',
     iconType: 'bacs'
   },
@@ -56,8 +56,8 @@ export const PAYMENT_METHODS = [
     id: 'usdt',
     name: 'USDT (Tether / Crypto)',
     badge: 'TRC20 / ERC20',
-    description: 'Secure stablecoin cryptocurrency transfer.',
-    subtext: 'Send USDT to our secure multi-sig wallet upon order confirmation.',
+    description: 'Stablecoin cryptocurrency transfer.',
+    subtext: 'Wallet address and payment details provided after your order is placed.',
     brandColor: 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30',
     iconType: 'usdt'
   }
@@ -585,7 +585,7 @@ export function CustomizerOrder() {
                             {pm.id === 'card' && <CreditCard className="w-4 h-4 text-lime-400" />}
                             {pm.id === 'apple-pay' && <Apple className="w-4 h-4 fill-current" />}
                             {pm.id === 'bacs' && <span className="font-black text-[11px] font-mono">BACS</span>}
-                            {pm.id === 'cod' && <span className="font-black text-[11px] font-mono">COD</span>}
+                            {pm.id === 'usdt' && <span className="font-black text-[10px] font-mono">USDT</span>}
                           </div>
                           <div>
                             <span className="text-sm font-extrabold text-white block">{pm.name}</span>
@@ -608,7 +608,7 @@ export function CustomizerOrder() {
 
               <div className="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] text-slate-400 flex items-center gap-2">
                 <Info className="w-4 h-4 text-cyan-400 shrink-0" />
-                <span>You will finalize authorization via {selectedPaymentMethod.name} upon order confirmation.</span>
+                <span>No payment details are entered here. Payment details for {selectedPaymentMethod.name} will be provided after your order is placed.</span>
               </div>
             </div>
 
